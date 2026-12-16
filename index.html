@@ -42,13 +42,13 @@
 <main id="main">
 <section class="hero band" id="top">
   <div class="wrap hero-grid">
-    <div class="hero-text">
+    <div class="hero-text" data-enter>
       <p class="pill"><span class="live" aria-hidden="true"></span>ייעוץ ותכנון בחינם, בלי התחייבות</p>
       <h1>אתר שמביא לעסק שלך לקוחות חדשים</h1>
       <p class="lead">אני רועי לוי, בן 16, מומחה לבניית אתרים לעסקים. אתר מהיר ומעוצב, שנראה מעולה בטלפון, עם ליווי אישי גם אחרי ההשקה.</p>
       <div class="cta">
         <button class="btn big" type="button" data-open-lead>לייעוץ ותכנון בחינם</button>
-        <a class="btn big ghost" href="#reviews">מה הלקוחות אומרים</a>
+        <a class="btn big ghost" href="#reviews">לביקורות הלקוחות</a>
       </div>
       <div class="proof">
         <div class="faces" aria-hidden="true" id="faces"></div>
@@ -114,18 +114,16 @@
 <section class="band" id="services">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">מה מקבלים</p>
       <h2>כל מה שהעסק שלך צריך, באתר אחד</h2>
     </div>
-    <div class="grid" id="servicesGrid"></div>
+    <div class="list" id="servicesGrid"></div>
   </div>
 </section>
 
 <section class="band tint" id="compare">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">למה אתר?</p>
-      <h2>ההבדל שלקוחות מרגישים</h2>
+      <h2>מה לקוח רואה כשהוא מחפש אותך</h2>
     </div>
     <div class="compare">
       <div class="col no"><h3>בלי אתר</h3><ul id="cmpNo"></ul></div>
@@ -137,7 +135,6 @@
 <section class="band" id="process">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">איך זה עובד</p>
       <h2>ארבעה צעדים פשוטים, ואתה באוויר</h2>
     </div>
     <ol class="steps" id="steps"></ol>
@@ -147,8 +144,7 @@
 <section class="band dark" id="reviews">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">לקוחות ממליצים</p>
-      <h2>אל תסמכו רק עליי</h2>
+      <h2>מה בעלי עסקים כותבים על העבודה איתי</h2>
     </div>
     <div class="quotes" id="quotes"></div>
   </div>
@@ -157,10 +153,9 @@
 <section class="band" id="tips">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">טיפים</p>
       <h2>6 דברים שכל אתר עסקי צריך</h2>
     </div>
-    <div class="grid tips" id="tipsGrid"></div>
+    <div class="list" id="tipsGrid"></div>
   </div>
 </section>
 
@@ -177,8 +172,7 @@
 <section class="band" id="faq">
   <div class="wrap narrow">
     <div class="head center">
-      <p class="eyebrow">שאלות נפוצות</p>
-      <h2>יש לך שאלה? כנראה שכבר עניתי</h2>
+      <h2>שאלות נפוצות</h2>
     </div>
     <div id="faqList"></div>
   </div>
@@ -187,7 +181,6 @@
 <section class="band tint" id="contact">
   <div class="wrap two">
     <div>
-      <p class="eyebrow">צור קשר</p>
       <h2>השאר פרטים ואחזור אליך</h2>
       <p class="muted">ספר לי בכמה מילים על העסק. אחזור אליך עם תוכנית והצעת מחיר, בלי התחייבות.</p>
       <div class="direct" id="direct"></div>
@@ -202,7 +195,7 @@
       <label for="cMsg">מה אתה צריך?</label>
       <textarea id="cMsg" name="message" rows="3" maxlength="1000"></textarea>
       <div class="hp" aria-hidden="true"><label for="cWeb">אתר</label><input id="cWeb" name="website" tabindex="-1" autocomplete="off"></div>
-      <button class="btn big" type="submit">שליחה</button>
+      <button class="btn big" type="submit">שליחת הפרטים</button>
       <p class="msg" id="contactMsg" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -213,7 +206,7 @@
   <div class="wrap foot-row">
     <a class="logo" href="#top"><span class="mark" aria-hidden="true">ר</span>רועי לוי</a>
     <span>© <span id="year"></span> רועי לוי – בניית אתרים לעסקים</span>
-    <a href="#top">חזרה למעלה ↑</a>
+    <a class="up" href="#top">חזרה למעלה</a>
   </div>
 </footer>
 
