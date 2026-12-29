@@ -21,9 +21,8 @@ const icons = {
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
   key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-3 3 3 3"/>'
 };
-const ic = (k) => `<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg></div>`;
+const ic = (k) => `<div class="ic ic-${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg></div>`;
 
-const trust = [["gift","ייעוץ ותכנון בחינם"],["user","עבודה ישירה מולי"],["key","האתר רשום על שמך"],["pen","ליווי גם אחרי ההשקה"]];
 const services = [
   ["phone","מותאם לנייד","רוב הלקוחות גולשים מהטלפון. כל אתר נבנה קודם כול למסך קטן."],
   ["bolt","מהיר במיוחד","אתר שנטען מהר משאיר את הלקוח, ונחשב טוב יותר גם בגוגל."],
@@ -63,7 +62,6 @@ const faq = [
   ["למה לבחור במישהו בן 16?","כי מה שקובע זה התוצאה והשירות: זמינות, רצינות ואתר שעובד. תקרא מה הלקוחות כתבו."]
 ];
 
-$("trust").innerHTML = trust.map(([k,t]) => `<div>${ic(k)}<span>${esc(t)}</span></div>`).join("");
 $("servicesGrid").innerHTML = services.map(([k,t,d]) => `<div class="item">${ic(k)}<h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
 $("cmpNo").innerHTML = cmpNo.map((t) => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><span>${esc(t)}</span></li>`).join("");
 $("cmpYes").innerHTML = cmpYes.map((t) => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>${esc(t)}</span></li>`).join("");
