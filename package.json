@@ -1,0 +1,13 @@
+{
+  "name": "roi-levi-site",
+  "private": true,
+  "description": "Static site. Run `npm run build` after editing src/motion.js; the built file motion.js is committed, so hosting needs no build step.",
+  "scripts": {
+    "build": "esbuild src/motion.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=motion.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "lenis": "1.3.32",
+    "three": "0.188.0"
+  }
+}

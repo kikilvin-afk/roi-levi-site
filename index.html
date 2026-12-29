@@ -6,14 +6,14 @@
 <title>רועי לוי – בניית אתרים</title>
 <meta name="claude:search" content="אתר תדמית בעברית של בונה אתרים לעסקים, בסגנון נקי של חברה גדולה: פתיח עם הדמיית מחשב וטלפון, מה כלול, תהליך בארבעה שלבים, ביקורות לקוחות, טיפים, שאלות נפוצות וטופס השארת פרטים. חלון קופץ להשארת פרטים, כפתור ייעוץ ותכנון בחינם וכפתור צד להתחברות והרשמה עם אזור אישי. לבן עם כחול חזק. דומה לדף נחיתה של סוכנות דיגיטל.">
 <meta name="description" content="רועי לוי בונה אתרים לעסקים: מהירים, מותאמים לנייד ולגוגל, עם ליווי גם אחרי ההשקה. ייעוץ ותכנון בחינם.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0f1115">
 <meta property="og:title" content="רועי לוי – בניית אתרים לעסקים">
 <meta property="og:description" content="אתרים שמביאים לקוחות. ייעוץ ותכנון בחינם, בלי התחייבות.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&family=Rubik:wght@900&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -40,65 +40,49 @@
 </button>
 
 <main id="main">
-<section class="hero band" id="top">
-  <div class="wrap hero-grid">
-    <div class="hero-text" data-enter>
-      <h1>אתר שמביא לעסק שלך לקוחות חדשים</h1>
-      <p class="lead">אני רועי לוי, בן 16, מומחה לבניית אתרים לעסקים. אתר מהיר ומעוצב, שנראה מעולה בטלפון, עם ליווי אישי גם אחרי ההשקה.</p>
-      <div class="cta">
-        <button class="btn big" type="button" data-open-lead>לייעוץ ותכנון בחינם</button>
-        <a class="btn big ghost" href="#reviews">לביקורות הלקוחות</a>
+<section class="stage ink" id="top" aria-labelledby="heroTitle">
+  <div class="stage-sticky" aria-hidden="true"><canvas id="scene"></canvas></div>
+  <div class="stage-content">
+    <div class="slide hero-panel">
+      <div class="hero-copy" data-enter>
+        <p class="lead">אני רועי לוי, בן 16, מומחה לבניית אתרים לעסקים. אתר מהיר ומעוצב, שנראה מעולה בטלפון, עם ליווי אישי גם אחרי ההשקה.</p>
+        <div class="cta">
+          <button class="btn big" type="button" data-open-lead>לייעוץ ותכנון בחינם</button>
+          <a class="btn big ghost" href="#reviews">לביקורות הלקוחות</a>
+        </div>
+        <p class="fine">השיחה והתכנון בחינם, בלי התחייבות.</p>
+        <div class="proof">
+          <div class="faces" aria-hidden="true" id="faces"></div>
+          <p><b>5 בעלי עסקים</b> כבר ממליצים על העבודה איתי</p>
+        </div>
       </div>
-      <p class="fine">השיחה והתכנון בחינם, בלי התחייבות.</p>
-      <div class="proof">
-        <div class="faces" aria-hidden="true" id="faces"></div>
-        <p><b>5 בעלי עסקים</b> כבר ממליצים על העבודה איתי</p>
+      <h1 class="display" id="heroTitle"><span class="w">אתר שמביא</span> <span class="w">לעסק שלך</span> <span class="w">לקוחות</span> <span class="w">חדשים</span></h1>
+    </div>
+    <div class="slide chapter">
+      <div class="chap">
+        <h2>מבנה ברור</h2>
+        <p>תפריט פשוט ושם העסק במקום בולט. הלקוח מבין תוך שנייה איפה הוא ומה אפשר לעשות.</p>
       </div>
     </div>
-    <figure class="hero-art" aria-label="איור: מחשב נייד וטלפון שמציגים אתר עסקי, עם התראה על פנייה חדשה">
-      <svg viewBox="0 0 600 460" aria-hidden="true">
-        <circle cx="330" cy="210" r="200" class="halo"/>
-        <!-- laptop -->
-        <rect x="70" y="60" width="440" height="285" rx="16" class="dev"/>
-        <rect x="84" y="74" width="412" height="257" rx="6" class="scr"/>
-        <rect x="84" y="74" width="412" height="30" class="scr-bar"/>
-        <circle cx="100" cy="89" r="4.5" class="dot"/><circle cx="114" cy="89" r="4.5" class="dot"/><circle cx="128" cy="89" r="4.5" class="dot"/>
-        <rect x="200" y="82" width="180" height="14" rx="7" class="scr"/>
-        <rect x="96" y="116" width="388" height="110" rx="10" class="acc"/>
-        <rect x="300" y="136" width="164" height="14" rx="7" fill="#fff"/>
-        <rect x="330" y="158" width="134" height="9" rx="4.5" fill="#fff" opacity=".7"/>
-        <rect x="384" y="184" width="80" height="26" rx="13" fill="#fff"/>
-        <circle cx="160" cy="171" r="40" fill="#fff" opacity=".18"/>
-        <circle cx="160" cy="171" r="24" fill="#fff" opacity=".35"/>
-        <rect x="96" y="238" width="122" height="80" rx="10" class="tile"/>
-        <rect x="229" y="238" width="122" height="80" rx="10" class="tile"/>
-        <rect x="362" y="238" width="122" height="80" rx="10" class="tile"/>
-        <rect x="190" y="252" width="16" height="16" rx="5" class="acc"/><rect x="110" y="282" width="96" height="7" rx="3.5" class="ln"/><rect x="140" y="296" width="66" height="7" rx="3.5" class="ln2"/>
-        <rect x="323" y="252" width="16" height="16" rx="5" class="acc"/><rect x="243" y="282" width="96" height="7" rx="3.5" class="ln"/><rect x="273" y="296" width="66" height="7" rx="3.5" class="ln2"/>
-        <rect x="456" y="252" width="16" height="16" rx="5" class="acc"/><rect x="376" y="282" width="96" height="7" rx="3.5" class="ln"/><rect x="406" y="296" width="66" height="7" rx="3.5" class="ln2"/>
-        <path d="M30 345 h520 l-24 26 H54 Z" class="base"/>
-        <rect x="250" y="345" width="80" height="8" rx="4" class="dot"/>
-        <!-- phone -->
-        <rect x="440" y="170" width="132" height="262" rx="24" class="dev"/>
-        <rect x="449" y="179" width="114" height="244" rx="17" class="scr"/>
-        <rect x="486" y="185" width="40" height="8" rx="4" class="dev"/>
-        <rect x="458" y="202" width="96" height="78" rx="10" class="acc"/>
-        <rect x="470" y="226" width="72" height="9" rx="4.5" fill="#fff"/>
-        <rect x="484" y="242" width="58" height="7" rx="3.5" fill="#fff" opacity=".7"/>
-        <rect x="458" y="290" width="96" height="34" rx="8" class="tile"/>
-        <rect x="458" y="332" width="96" height="34" rx="8" class="tile"/>
-        <rect x="458" y="380" width="96" height="30" rx="15" class="acc"/>
-        <rect x="484" y="391" width="44" height="8" rx="4" fill="#fff"/>
-        <!-- notification -->
-        <g class="note">
-          <rect x="6" y="372" width="250" height="64" rx="16" class="card"/>
-          <circle cx="222" cy="404" r="18" class="acc"/>
-          <path d="M214 404 l6 6 l11 -12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="194" y="398" text-anchor="start" class="t1">פנייה חדשה מהאתר</text>
-          <text x="194" y="420" text-anchor="start" class="t2">מבקש הצעת מחיר, לפני דקה</text>
-        </g>
-      </svg>
-    </figure>
+    <div class="slide chapter">
+      <div class="chap">
+        <h2>מסר אחד חזק</h2>
+        <p>כותרת אחת שאומרת מה אתה מציע ולמי, וכפתור אחד שמוביל לפעולה.</p>
+      </div>
+    </div>
+    <div class="slide chapter">
+      <div class="chap">
+        <h2>תוכן שבונה אמון</h2>
+        <p>שירותים, תמונות אמיתיות וביקורות של לקוחות. מה שגורם לאנשים לבחור דווקא בך.</p>
+      </div>
+    </div>
+    <div class="slide chapter">
+      <div class="chap">
+        <h2>כל לחיצה הופכת לפנייה</h2>
+        <p>וואטסאפ, טלפון וטופס בכל מסך. הפנייה מגיעה ישר אליך, גם בלילה.</p>
+        <button class="btn big" type="button" data-open-lead>לייעוץ ותכנון בחינם</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -284,5 +268,6 @@
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="app.js"></script>
+<script type="module" src="motion.js"></script>
 </body>
 </html>
