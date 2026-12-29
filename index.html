@@ -13,7 +13,7 @@
 <meta property="og:locale" content="he_IL">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800&family=Rubik:wght@900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400&family=Heebo:wght@400;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -44,10 +44,10 @@
   <div class="stage-sticky" aria-hidden="true"><canvas id="scene"></canvas></div>
   <div class="stage-content">
     <div class="slide hero-panel">
-      <div class="hero-copy" data-enter>
+      <div class="hero-copy" data-enter data-speed="0.86">
         <p class="lead">אני רועי לוי, בן 16, מומחה לבניית אתרים לעסקים. אתר מהיר ומעוצב, שנראה מעולה בטלפון, עם ליווי אישי גם אחרי ההשקה.</p>
         <div class="cta">
-          <button class="btn big" type="button" data-open-lead>לייעוץ ותכנון בחינם</button>
+          <button class="btn big" type="button" data-open-lead data-magnetic><span class="mag">לייעוץ ותכנון בחינם</span></button>
           <a class="btn big ghost" href="#reviews">לביקורות הלקוחות</a>
         </div>
         <p class="fine">השיחה והתכנון בחינם, בלי התחייבות.</p>
@@ -56,42 +56,39 @@
           <p><b>5 בעלי עסקים</b> כבר ממליצים על העבודה איתי</p>
         </div>
       </div>
-      <h1 class="display" id="heroTitle"><span class="w">אתר שמביא</span> <span class="w">לעסק שלך</span> <span class="w">לקוחות</span> <span class="w">חדשים</span></h1>
+      <h1 class="display" id="heroTitle" data-speed="0.7"><span class="w">אתר שמביא</span> <span class="w">לעסק שלך</span> <span class="w">לקוחות</span> <span class="w">חדשים</span></h1>
     </div>
     <div class="slide chapter">
       <div class="chap">
-        <h2>מבנה ברור</h2>
-        <p>תפריט פשוט ושם העסק במקום בולט. הלקוח מבין תוך שנייה איפה הוא ומה אפשר לעשות.</p>
+        <h2 data-speed="1.12">מבנה ברור</h2>
+        <p data-speed="0.96">תפריט פשוט ושם העסק במקום בולט. הלקוח מבין תוך שנייה איפה הוא ומה אפשר לעשות.</p>
       </div>
     </div>
     <div class="slide chapter">
       <div class="chap">
-        <h2>מסר אחד חזק</h2>
-        <p>כותרת אחת שאומרת מה אתה מציע ולמי, וכפתור אחד שמוביל לפעולה.</p>
+        <h2 data-speed="1.12">מסר אחד חזק</h2>
+        <p data-speed="0.96">כותרת אחת שאומרת מה אתה מציע ולמי, וכפתור אחד שמוביל לפעולה.</p>
       </div>
     </div>
     <div class="slide chapter">
       <div class="chap">
-        <h2>תוכן שבונה אמון</h2>
-        <p>שירותים, תמונות אמיתיות וביקורות של לקוחות. מה שגורם לאנשים לבחור דווקא בך.</p>
+        <h2 data-speed="1.12">תוכן שבונה אמון</h2>
+        <p data-speed="0.96">שירותים, תמונות אמיתיות וביקורות של לקוחות. מה שגורם לאנשים לבחור דווקא בך.</p>
       </div>
     </div>
     <div class="slide chapter">
       <div class="chap">
-        <h2>כל לחיצה הופכת לפנייה</h2>
-        <p>וואטסאפ, טלפון וטופס בכל מסך. הפנייה מגיעה ישר אליך, גם בלילה.</p>
-        <button class="btn big" type="button" data-open-lead>לייעוץ ותכנון בחינם</button>
+        <h2 data-speed="1.12">כל לחיצה הופכת לפנייה</h2>
+        <p data-speed="0.96">וואטסאפ, טלפון וטופס בכל מסך. הפנייה מגיעה ישר אליך, גם בלילה.</p>
+        <button class="btn big" type="button" data-open-lead data-magnetic><span class="mag">לייעוץ ותכנון בחינם</span></button>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="band" id="services">
-  <div class="wrap">
-    <div class="head">
-      <h2>כל מה שהעסק שלך צריך, באתר אחד</h2>
+    <div class="slide bento-slide" id="services">
+      <div class="wrap">
+        <div class="head" data-speed="1.06"><h2>כל מה שהעסק שלך צריך, באתר אחד</h2></div>
+        <div class="bento" id="servicesGrid"></div>
+      </div>
     </div>
-    <div class="list" id="servicesGrid"></div>
   </div>
 </section>
 
@@ -141,7 +138,7 @@
       <h2>בוא נתכנן את האתר שלך, בחינם</h2>
       <p>שיחה קצרה, בלי התחייבות. נבין מה העסק צריך ותקבל תוכנית והצעת מחיר.</p>
     </div>
-    <button class="btn" type="button" data-open-lead>לייעוץ ותכנון בחינם</button>
+    <button class="btn" type="button" data-open-lead data-magnetic><span class="mag">לייעוץ ותכנון בחינם</span></button>
   </div>
 </section>
 

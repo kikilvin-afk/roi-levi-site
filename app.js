@@ -62,7 +62,8 @@ const faq = [
   ["למה לבחור במישהו בן 16?","כי מה שקובע זה התוצאה והשירות: זמינות, רצינות ואתר שעובד. תקרא מה הלקוחות כתבו."]
 ];
 
-$("servicesGrid").innerHTML = services.map(([k,t,d]) => `<div class="item">${ic(k)}<h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
+const tileSpeed = [0.97, 1.03, 0.99, 1.04, 1.01, 0.98];
+$("servicesGrid").innerHTML = services.map(([k,t,d],i) => `<article class="tile" data-speed="${tileSpeed[i]}">${ic(k)}<h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join("");
 $("cmpNo").innerHTML = cmpNo.map((t) => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><span>${esc(t)}</span></li>`).join("");
 $("cmpYes").innerHTML = cmpYes.map((t) => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>${esc(t)}</span></li>`).join("");
 $("steps").innerHTML = steps.map(([t,d,n]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span>${n?`<br><small>${esc(n)}</small>`:""}</li>`).join("");

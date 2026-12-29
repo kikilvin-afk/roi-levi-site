@@ -67,9 +67,55 @@ if (title) {
     title.classList.add('fitted');
   };
   fit();
-  (document.fonts ? document.fonts.load('900 100px Rubik').then(() => document.fonts.ready) : Promise.resolve()).then(fit, fit);
+  (document.fonts ? document.fonts.load('300 100px "Frank Ruhl Libre"').then(() => document.fonts.ready) : Promise.resolve()).then(fit, fit);
   let raf = 0;
   addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); });
+}
+
+/* ---------- parallax: every [data-speed] element moves at its own rate ----------
+   speed 1 = normal scroll, below 1 lags behind, above 1 runs ahead */
+if (!reduce) {
+  const items = () => [...document.querySelectorAll('[data-speed]')].map((el) => ({ el, speed: parseFloat(el.dataset.speed) || 1, y: 0 }));
+  let list = items();
+  setTimeout(() => { list = items(); }, 0); // app.js renders the service tiles after this file loads
+  const tick = () => {
+    const mid = innerHeight / 2;
+    for (const it of list) {
+      const r = it.el.getBoundingClientRect();
+      if (r.bottom < -innerHeight || r.top > innerHeight * 2) continue;
+      const center = r.top - it.y + r.height / 2;       // where it would be without parallax
+      const start = center + scrollY;                   // its center at the top of the page
+      // things on the first screen start in place and drift as you scroll; the rest settle at mid-screen
+      const off = start < innerHeight ? -scrollY : center - mid;
+      const y = Math.max(-140, Math.min(140, off * (1 - it.speed)));
+      if (Math.abs(y - it.y) > 0.1) { it.y = y; it.el.style.translate = `0 ${y.toFixed(1)}px`; }
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/* ---------- magnetic buttons: pulled toward the pointer, label pulled a bit more ---------- */
+if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const mags = [...document.querySelectorAll('[data-magnetic]')].map((el) => ({ el, label: el.querySelector('.mag'), x: 0, y: 0, tx: 0, ty: 0 }));
+  let px = -1e4, py = -1e4, raf = 0;
+  const step = () => {
+    let moving = false;
+    for (const m of mags) {
+      const r = m.el.getBoundingClientRect();
+      const cx = r.left - m.x + r.width / 2, cy = r.top - m.y + r.height / 2;
+      const dx = px - cx, dy = py - cy, reach = Math.max(r.width, r.height) * 0.95;
+      const inside = Math.hypot(dx / (r.width / 2 + reach), dy / (r.height / 2 + reach)) < 1;
+      m.tx = inside ? dx * 0.32 : 0; m.ty = inside ? dy * 0.38 : 0;
+      m.x += (m.tx - m.x) * 0.18; m.y += (m.ty - m.y) * 0.18;
+      if (Math.abs(m.tx - m.x) > 0.05 || Math.abs(m.ty - m.y) > 0.05) moving = true;
+      m.el.style.translate = `${m.x.toFixed(2)}px ${m.y.toFixed(2)}px`;
+      if (m.label) m.label.style.translate = `${(m.x * 0.35).toFixed(2)}px ${(m.y * 0.35).toFixed(2)}px`;
+    }
+    raf = moving ? requestAnimationFrame(step) : 0;
+  };
+  addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(step); }, { passive: true });
+  document.addEventListener('pointerleave', () => { px = py = -1e4; if (!raf) raf = requestAnimationFrame(step); });
 }
 
 /* ---------- nav turns dark while it sits over the dark stage ---------- */
@@ -195,14 +241,18 @@ async function startScene() {
 
   /* scroll state */
   const chapters = [...document.querySelectorAll('.chapter')];
-  const cur = { t: 0, active: -1 };
-  const target = { t: 0 };
+  const bentoSlide = document.querySelector('.bento-slide');
+  const cur = { t: 0, active: -1, g: 0 };
+  const target = { t: 0, g: 0 };
+  /* parallax inside the model: each website layer travels at its own speed */
+  const SPEED = [0, 0.7, 1.35, 2.1, 3.0];
   const opac = lidPlanes.map(() => 1);
 
   const readScroll = () => {
     const r = stage.getBoundingClientRect();
     const span = Math.max(1, r.height - innerHeight);
     target.t = clamp01(-r.top / span);
+    if (bentoSlide) target.g = clamp01((innerHeight - bentoSlide.getBoundingClientRect().top) / innerHeight);
     let best = -1, bestD = Infinity;
     chapters.forEach((ch, i) => {
       const b = ch.getBoundingClientRect();
@@ -224,7 +274,9 @@ async function startScene() {
 
   const apply = (time) => {
     const t = cur.t;
-    const p = smooth(0.06, 0.32, t);           // explode amount
+    const g = cur.g;                           // services grid coming in: settle behind the glass
+    const p = smooth(0.06, 0.32, t) * (1 - 0.55 * g); // explode amount
+    const drift = (t - 0.5) * p;               // vertical parallax between layers
     const s = smooth(0.0, 0.18, t);            // hero -> chapters framing
     const wide = W / H > 1.05;
 
@@ -234,7 +286,10 @@ async function startScene() {
     product.position.y = reduce ? 0 : Math.sin(time * 0.0008) * 0.03;
     lid.rotation.x = lerp(-0.26, -0.18, p);
     lid.position.y = 0.12 + 0.18 * p;
-    lidPlanes.forEach((m, i) => { m.position.z = 0.006 + i * (0.002 + 0.42 * p); });
+    lidPlanes.forEach((m, i) => {
+      m.position.z = 0.006 + i * 0.002 + 0.5 * p * SPEED[i];
+      m.position.y = 1.08 + 0.16 * drift * SPEED[i];
+    });
     deck.position.y = 0.126 + 0.1 * p;
     pad.position.y = 0.124 + 0.16 * p;
     for (let i = 0; i < keyBase.length; i++) {
@@ -247,24 +302,28 @@ async function startScene() {
     phone.position.x = 2.05 + 0.55 * p;
     phone.position.y = 0.2 * p;
     phone.rotation.y = lerp(-0.42, -0.2, p);
-    phonePlanes.forEach((m, i) => { m.position.z = 0.047 + i * (0.002 + 0.24 * p); });
+    phonePlanes.forEach((m, i) => {
+      m.position.z = 0.047 + i * 0.002 + 0.28 * p * SPEED[i];
+      m.position.y = 0.95 + 0.1 * drift * SPEED[i];
+    });
 
     /* the layer that the current chapter talks about stays bright */
     const focus = cur.active >= 0 ? cur.active + 1 : -1;
     lidPlanes.forEach((m, i) => {
-      const goal = focus < 0 ? 1 : (i === focus ? 1 : 0.22);
+      const goal = focus < 0 || g > 0.3 ? 1 : (i === focus ? 1 : 0.22);
       opac[i] = reduce ? goal : lerp(opac[i], goal, 0.12);
       m.material.opacity = opac[i];
       phonePlanes[i].material.opacity = opac[i];
     });
 
     /* camera: product sits beside the text on wide screens, above it on phones */
-    const dist = (wide ? 11 : 11 * Math.min(2.1, 1.2 / (W / H))) * (1 + 0.14 * p);
+    const dist = (wide ? 11 : 11 * Math.min(2.1, 1.2 / (W / H))) * (1 + 0.14 * p) * (1 + 0.3 * g) * lerp(wide ? 1.2 : 1, 1, s);
     camera.position.set(0, 2.5 + 0.6 * p, dist);
     camera.lookAt(0.3, 0.95, 0);
-    const heroX = wide ? 0.2 : 0, heroY = wide ? 0.23 : 0.3;
+    const heroX = wide ? 0.22 : 0, heroY = wide ? 0.25 : 0.3;
     const chapX = wide ? 0.21 : 0, chapY = wide ? 0.0 : 0.22;
-    camera.setViewOffset(W, H, lerp(heroX, chapX, s) * W, lerp(heroY, chapY, s) * H, W, H);
+    const ox = lerp(lerp(heroX, chapX, s), 0, g), oy = lerp(lerp(heroY, chapY, s), 0, g);
+    camera.setViewOffset(W, H, ox * W, oy * H, W, H);
     camera.updateProjectionMatrix();
   };
 
@@ -273,6 +332,7 @@ async function startScene() {
   const loop = (time) => {
     readScroll();
     cur.t = reduce ? target.t : lerp(cur.t, target.t, 0.14);
+    cur.g = reduce ? target.g : lerp(cur.g, target.g, 0.14);
     apply(time);
     renderer.render(scene, camera);
     raf = requestAnimationFrame(loop);
