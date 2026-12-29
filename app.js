@@ -65,10 +65,14 @@ const faq = [
 
 $("trust").innerHTML = trust.map(([k,t]) => `<div>${ic(k)}<span>${esc(t)}</span></div>`).join("");
 $("servicesGrid").innerHTML = services.map(([k,t,d]) => `<div class="item">${ic(k)}<h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
-$("cmpNo").innerHTML = cmpNo.map((t) => `<li>${esc(t)}</li>`).join("");
-$("cmpYes").innerHTML = cmpYes.map((t) => `<li>${esc(t)}</li>`).join("");
+$("cmpNo").innerHTML = cmpNo.map((t) => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><span>${esc(t)}</span></li>`).join("");
+$("cmpYes").innerHTML = cmpYes.map((t) => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>${esc(t)}</span></li>`).join("");
 $("steps").innerHTML = steps.map(([t,d,n]) => `<li><b>${esc(t)}</b><span>${esc(d)}</span>${n?`<br><small>${esc(n)}</small>`:""}</li>`).join("");
-$("quotes").innerHTML = reviews.map(([n,q],i) => `<figure class="q"><blockquote>״${esc(q)}״</blockquote><figcaption><span class="av c${i}" aria-hidden="true">${esc(n.charAt(0))}</span><div><b>${esc(n)}</b><span>לקוח</span></div></figcaption></figure>`).join("");
+{
+  const [fn, fq] = reviews[0];
+  $("feature").innerHTML = `<blockquote>״${esc(fq)}״</blockquote><figcaption><span class="av c0" aria-hidden="true">${esc(fn.charAt(0))}</span><b>${esc(fn)}</b></figcaption>`;
+  $("quotes").innerHTML = reviews.slice(1).map(([n,q],i) => `<figure class="q"><blockquote>״${esc(q)}״</blockquote><figcaption><span class="av c${i+1}" aria-hidden="true">${esc(n.charAt(0))}</span><b>${esc(n)}</b></figcaption></figure>`).join("");
+}
 $("faces").innerHTML = reviews.map(([n],i) => `<span class="c${i}">${esc(n.charAt(0))}</span>`).join("");
 $("tipsGrid").innerHTML = tips.map(([k,t,d]) => `<div class="item">${ic(k)}<h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
 $("faqList").innerHTML = faq.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
@@ -229,8 +233,9 @@ async function loadRequests() {
   const st = { new: "התקבלה", in_progress: "בטיפול", done: "הושלמה" };
   for (const r of data) {
     const el = li(r.business);
-    const s = document.createElement("small"); s.textContent = `${fmt.format(new Date(r.created_at))} · ${st[r.status] || "התקבלה"}`;
-    el.append(s); list.append(el);
+    const d = document.createElement("small"); d.textContent = fmt.format(new Date(r.created_at));
+    const s = document.createElement("span"); s.className = "status"; s.textContent = st[r.status] || "התקבלה";
+    el.append(d, s); list.append(el);
   }
 }
 function render(user) {
